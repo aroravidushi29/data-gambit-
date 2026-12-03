@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Data Gambit · Mantravat 2026</title>
+<style>
+:root{--navy:#14264d;--blue:#2c4a8f;--lt:#e4eaf7;--gold:#e5a117;--bg:#f6f7fb;--tx:#1b2333;--mu:#5b6578;--card:#fff;--bd:#d9deea}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1426;--card:#16203a;--tx:#e8ecf6;--mu:#9aa6c0;--bd:#2a3556;--lt:#1f2c52}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:var(--navy);color:#fff;padding:18px 20px}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:#b9c6e6;font-size:14px}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
+nav button{border:1px solid var(--bd);background:transparent;color:var(--tx);padding:8px 14px;border-radius:20px;cursor:pointer;font-size:14px}
+nav button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+main{max-width:1100px;margin:auto;padding:18px}section{display:none}section.on{display:block}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px}
+.card h3{margin:0 0 8px;font-size:15px}.big{font-size:30px;font-weight:700;color:var(--gold)}.mu{color:var(--mu);font-size:13px}
+.ans{border-left:5px solid var(--gold);background:var(--card);padding:14px 16px;border-radius:8px;margin-bottom:14px;font-size:16px}
+.bar{height:22px;border-radius:4px;background:var(--blue);color:#fff;font-size:12px;padding:3px 8px;white-space:nowrap;margin:4px 0}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px}.row b{width:90px}.row .t{flex:1;background:var(--lt);border-radius:4px}
+.mk{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.mk button{padding:7px 14px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+.mk button.on{background:var(--gold);color:#000;border-color:var(--gold);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px;border-bottom:1px solid var(--bd);text-align:left}
+input[type=range]{width:100%}.lab{display:flex;justify-content:space-between;font-size:13px;margin-top:8px}
+.gate{cursor:pointer}.gate .d{display:none;margin-top:8px;font-size:14px}.gate.open .d{display:block}
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;background:var(--lt)}
+.warn{color:#c0392b;font-weight:600}.ok{color:#1e8e4e;font-weight:600}
+footer{padding:20px;text-align:center;color:var(--mu);font-size:12px}
+</style></head><body>
+<header><h1>The Data Gambit</h1><p>Mantravat 2026 · Where should a global data-centre operator build its APAC hub? · Vidushi Arora, Vaibhav Singh, Anshika Verma</p></header>
+<nav id="nav"></nav>
+<main>
+<section id="overview">
+ <div class="ans"><b>Answer:</b> India, via a land-and-power JV and an anchor pre-lease, with capital released in 3 gated phases. Singapore = node, Johor = option, Japan = fallback.</div>
+ <div class="grid">
+  <div class="card"><div class="big">20% vs 2–3%</div><div class="mu">India's share of world data vs share of global DC capacity</div></div>
+  <div class="card"><div class="big">89%</div><div class="mu">of India's live MW held by five players, so enter via a JV</div></div>
+  <div class="card"><div class="big">$53.5B</div><div class="mu">Hyperscaler pledges for India (highest in the shortlist)</div></div>
+  <div class="card"><div class="big">4.2 / 5</div><div class="mu">Weighted score, India #1 in every weighting tested</div></div>
+ </div><br>
+ <div class="grid">
+  <div class="card"><h3>Pledged demand, US$B</h3><div id="pledge"></div><div class="mu">*Malaysia and Singapore are on the US AI-chip licence list since 19 Nov 2026</div></div>
+  <div class="card"><h3>Announced vs real (APAC)</h3>
+   <div class="bar" style="width:100%">~110 GW announced</div><div class="bar" style="width:10%;background:var(--gold);min-width:90px">~11 GW live</div>
+   <p class="mu">India third-party pool to 2029: ~3 GW. Verified take-up is only ~100 MW per half-year, so we underwrite the low case.</p></div>
+  <div class="card"><h3>Four binding constraints</h3><p><span class="tag">Commercial</span> take-up converts slowly<br><span class="tag">Physical</span> water and grid ration builds (Johor, Tokyo)<br><span class="tag">Geopolitical</span> US licences AI chips to MY and SG<br><span class="tag">Regulatory</span> RBI/SEBI keep finance data in India</p></div>
+ </div>
+</section>
+
+<section id="compare">
+ <div class="card"><h3>ANCHOR scorecard: move the weights, see if India still wins</h3>
+  <p class="mu">Scores (1–5) are team judgement, 28 Nov 2026. Drag the sliders; weights auto-normalise to 100%.</p>
+  <div class="mk" id="presets"></div><div class="grid" id="sliders"></div><br>
+  <div id="scores"></div><p id="verdict"></p></div><br>
+ <div class="card"><h3>Like-for-like fact base (2026)</h3><div style="overflow-x:auto"><table id="facts"></table></div>
+ <p class="mu">Sources: Knight Frank Atlas 2026; C&W 2026; CBRE Q1 2026; US BIS IFR (Nov 2026).</p></div><br>
+ <div class="card"><h3>ANCHOR pass / mixed / fail</h3><div style="overflow-x:auto"><table id="anchor"></table></div>
+ <p class="mu">A Addressable demand · N Net revenue/MW · C Control of utilities · H Hardware access · O Optionality · R Resilience</p></div>
+</section>
+
+<section id="econ">
+ <div class="card"><h3>50 MW campus: pick a market</h3><div class="mk" id="mkts"></div><div class="grid" id="kpis"></div></div><br>
+ <div class="card"><h3>What-if: India rent stress test</h3>
+  <p class="mu">Revenue = 50 MW × rent × 12 × occupancy. EBITDA margin 55%, capex US$440m (simple model: no debt or tax).</p>
+  <div class="lab"><span>Rent US$/kW/month</span><b id="rv"></b></div><input type="range" id="rent" min="40" max="160" value="125">
+  <div class="lab"><span>Occupancy</span><b id="ov"></b></div><input type="range" id="occ" min="30" max="100" value="100">
+  <div class="grid" style="margin-top:12px" id="wi"></div><p id="flip"></p></div><br>
+ <div class="card"><h3>A 16-week US licence hold: idle-capital carry (US$m, 8% WACC)</h3><div id="hold"></div>
+  <p class="mu">Each hold also defers US$86–172m of compute revenue in SG/MY. India and Japan: 0.</p></div>
+</section>
+
+<section id="road">
+ <p class="mu">Tap a gate to see its conditions. Capital moves only when evidence is signed.</p>
+ <div class="grid">
+  <div class="card gate"><h3>Phase 1 · Secure (M0–12) <span class="tag">~10–15% capital</span></h3><div class="d">JV with powered-land partner · power and PPA term sheets · anchor pre-lease · compliance · Singapore node (~1% of capital, leased).</div></div>
+  <div class="card gate"><h3>Gate 1 · Month 12</h3><div class="d">Land, power and water signed · anchor pre-lease ≥60–70% of Phase 2 · export-control compliance live.<br><b>If missed:</b> go to Johor (if US licensing clears) or Japan JV. Sunk cost = diligence only.</div></div>
+  <div class="card gate"><h3>Phase 2 · Build (M12–36) <span class="tag">~40% capital</span></h3><div class="d">~50 MW in 2–3 tranches of 15–25 MW · AI-ready convertible halls · onboard the anchor.</div></div>
+  <div class="card gate"><h3>Gate 2 · Month 36</h3><div class="d">Energised on schedule · ≥80% of Tranche 1 leased in 12 months · signed rents ≥ model · zero incidents.</div></div>
+  <div class="card gate"><h3>Phase 3 · Scale (M36+) <span class="tag">remainder</span></h3><div class="d">Expand or add a 2nd metro · revisit Johor option · optional Japan JV · move to full DCF.</div></div>
+  <div class="card"><h3>The Ask</h3><b>Approve Phase 1</b>: ~10–15% of programme capital plus the diligence mandate. Three live options, not one bet.</div>
+ </div><br>
+ <div class="card"><h3>KPI dashboard</h3><table><tr><th>Pillar KPI</th><th>Gate</th></tr><tr><td>A · pre-leased share</td><td>≥60–70%</td></tr><tr><td>N · signed rent</td><td>≥ model</td></tr><tr><td>C · power and water</td><td>signed</td></tr><tr><td>H · licence breaches</td><td>0</td></tr><tr><td>O · capital unspent</td><td>tracked</td></tr><tr><td>R · top-tenant share</td><td>≤50%</td></tr></table></div>
+</section>
+
+<section id="risk">
+ <p class="mu">Tap a risk for the evidence and the built-in answer.</p>
+ <div class="grid" id="risks"></div><br>
+ <div class="card"><h3>What would flip the ranking</h3><p>① Verified India rents materially below ~US$75/kW/mo<br>② Axis's 40% conversion case proves right while incumbents absorb the rest<br>③ A US–India trade rupture puts India on a future licence list<br><span class="mu">Each trigger has an owner, reviewed quarterly. No siting choice fully hedges a Taiwan shock: every advanced GPU is fabbed there.</span></p></div>
+</section>
+
+<section id="demand">
+ <div class="grid">
+  <div class="card"><h3>India capacity forecasts, 2029–30 (GW)</h3><div id="cap"></div><p class="mu">Houses disagree 2.5×. We underwrite the low case: third-party pool ≈3 GW = 6,000 − 1,637 − 1,400 MW self-build. ~5% capture ≈150 MW.</p></div>
+  <div class="card"><h3>Colocation vacancy by metro</h3><div id="vac"></div><p class="mu">Tight only in Mumbai and Delhi NCR. Shortlist: Navi Mumbai and Chennai (cable landings).</p></div>
+  <div class="card"><h3>Committed vs operational</h3><div id="ops"></div><p class="mu">~82% of H1 2026 take-up was pre-committed. Oct 2025: US hyperscalers paused India signings 2+ months. Anchor signature = capital gate.</p></div>
+ </div><br>
+ <div class="card"><h3>Precedents</h3><p><span class="ok">Success</span> AirTrunk Johor JHB1: anchor before 150+ MW campus.<br><span class="ok">Success</span> Colt DCS Inzai 4 (Japan): Mitsui JV, 100% pre-let before ground-break.<br><span class="warn">Caution</span> Oct 2025 India leasing pause.<br><span class="warn">Caution</span> Equinix SG6 needed a state allocation for 20 MW.<br><span class="warn">Failure</span> Compute North (crypto host) filed Chapter 11 in 2022.</p>
+ <p class="mu">Sources: JLL 2026; C&W India H1 2026; Axis Capital (Aug 2026); Crisil (3 Nov 2026); Knight Frank; CBRE; US BIS IFR (19 Nov 2026); RBI 2018; company releases.</p></div>
+</section>
+</main>
+<footer>Mantravat 2026 · The Data Gambit · Figures date-stamped 28 Nov 2026 · Scores and 50 MW models are team judgement / team arithmetic</footer>
+<script>
+const $=id=>document.getElementById(id);
+const tabs=[["overview","Overview"],["compare","ANCHOR & Comparison"],["econ","Economics"],["road","Roadmap & Ask"],["risk","Risks"],["demand","India Evidence"]];
+$("nav").innerHTML=tabs.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join("");
+function show(id){tabs.forEach(t=>{$(t[0]).classList.toggle("on",t[0]==id)});[...$("nav").children].forEach(b=>b.classList.toggle("on",b.dataset.t==id));location.hash=id}
+$("nav").onclick=e=>{if(e.target.dataset.t)show(e.target.dataset.t)};
+const bars=(el,rows,max,unit="",hi=0)=>$(el).innerHTML=rows.map((r,i)=>`<div class="row"><b>${r[0]}</b><div class="t"><div class="bar" style="width:${Math.max(r[1]/max*100,8)}%;${i==hi?'background:var(--gold);color:#000':''}">${r[1]}${unit}</div></div></div>`).join("");
+bars("pledge",[["India",53.5],["Japan",33],["Malaysia*",19.2],["Singapore*",14]],53.5);
+bars("cap",[["Live H1'26",1.7],["Axis (we use)",3.3],["JLL",6],["Crisil/KPMG",7.5]],7.5," GW",1);
+bars("vac",[["Mumbai",7.9],["Delhi NCR",10.9],["Pan-India",14.9],["S. metros",25]],25,"%");
+bars("ops",[["Committed/yr",437],["Operational",100]],437," MW",1);
+// scorecard
+const M=["India","Singapore","Malaysia","Japan"],crit=["Growth","Financials","Reg./geo risk","Executability"];
+const S=[[5,2,4,3],[4,2,4,2],[4,3,2,3],[3,1,5,2]];
+const P={"Base case":[30,30,25,15],"Risk ×2":[20,20,50,10],"Exec-heavy":[20,20,20,40]};
+let W=[...P["Base case"]];
+function drawS(){$("sliders").innerHTML=crit.map((c,i)=>`<div><div class="lab"><span>${c}</span><b>${Math.round(W[i]/W.reduce((a,b)=>a+b)*100)}%</b></div><input type="range" min="0" max="100" value="${W[i]}" data-i="${i}"></div>`).join("");
+ const tot=W.reduce((a,b)=>a+b)||1;const sc=M.map((m,j)=>[m,+(S.reduce((a,r,i)=>a+r[j]*W[i],0)/tot).toFixed(2)]);
+ bars("scores",sc,5);const o=[...sc].sort((a,b)=>b[1]-a[1]);
+ $("verdict").innerHTML=`<b>${o[0][0]}</b> ranks #1 (${o[0][1]}); runner-up ${o[1][0]} (${o[1][1]}), gap ${(o[0][1]-o[1][1]).toFixed(2)}. ${o[0][0]=="India"?'<span class="ok">India still wins.</span>':'<span class="warn">Ranking flips.</span>'}`}
+$("presets").innerHTML=Object.keys(P).map(k=>`<button>${k}</button>`).join("");
+$("presets").onclick=e=>{if(P[e.target.textContent]){W=[...P[e.target.textContent]];drawS()}};
+$("sliders").oninput=e=>{W[e.target.dataset.i]=+e.target.value;const f=e.target.dataset.i;const tot=W.reduce((a,b)=>a+b)||1;
+ bars("scores",M.map((m,j)=>[m,+(S.reduce((a,r,i)=>a+r[j]*W[i],0)/tot).toFixed(2)]),5);
+ [...$("sliders").querySelectorAll(".lab b")].forEach((b,i)=>b.textContent=Math.round(W[i]/tot*100)+"%");
+ const sc=M.map((m,j)=>[m,S.reduce((a,r,i)=>a+r[j]*W[i],0)/tot]).sort((a,b)=>b[1]-a[1]);
+ $("verdict").innerHTML=`<b>${sc[0][0]}</b> ranks #1 (${sc[0][1].toFixed(2)}); runner-up ${sc[1][0]}, gap ${(sc[0][1]-sc[1][1]).toFixed(2)}. ${sc[0][0]=="India"?'<span class="ok">India still wins.</span>':'<span class="warn">Ranking flips.</span>'}`};
+drawS();
+const F=[["Metric","India","Singapore","Johor","Tokyo"],["Live capacity, MW","1,789*","1,118","1,110","1,473"],["Build, US$m/MW","7.4–9.0","14.4–17.9","9.6–11.5","16.0–19.2"],["Power, US$/kWh","0.07–0.10","0.25–0.30","~0.13 (up)","~0.25"],["Rent, US$/kW/mo","~63–108","~403","~125e","280"],["US licence list","No","Yes","Yes","No"],["Build cost escalation/yr","+3.8%","+22.7%","+9.3%","+20.9%"]];
+$("facts").innerHTML=F.map((r,i)=>"<tr>"+r.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join("")+"</tr>").join("")+`<tr><td colspan=5 class="mu">*C&W top-7 cities; brokers say 1.6–1.8 GW · e = estimate</td></tr>`;
+const A=[["Market","A","N","C","H","O","R","Role"],["India","Pass","Pass","Mixed","Pass","Pass","Mixed","Hub"],["Singapore","Fail","Pass","Fail","Fail","Mixed","Pass","Node"],["Malaysia","Pass","Mixed","Fail","Fail","Mixed","Mixed","Option"],["Japan","Mixed","Pass","Mixed","Pass","Mixed","Pass","Fallback"]];
+const col={Pass:"#1e8e4e",Mixed:"#c98a00",Fail:"#c0392b"};
+$("anchor").innerHTML=A.map((r,i)=>"<tr>"+r.map(c=>i?`<td style="color:${col[c]||'inherit'};font-weight:${col[c]?600:400}">${c}</td>`:`<th>${c}</th>`).join("")+"</tr>").join("");
+// econ
+const E={India:{capex:440,rent:125,y:9.4,pb:11,ramp:14,note:"Cheapest build and power; off the US licence list. Rent is an estimate pending broker rent cards."},Singapore:{capex:895,rent:390,y:14.4,pb:7,ramp:10,note:"Great yield on paper, but cannot be built at scale (capacity rationed). Theoretical. Role: node."},Malaysia:{capex:500,rent:125,y:8.3,pb:12,ramp:15,note:"Mid-cost, but water, tariffs and licence-list risk. Role: option."},Japan:{capex:960,rent:270,y:9.3,pb:11,ramp:14,note:"Costliest build, grid queues of 8–10+ years. Role: fallback."}};
+let cm="India";
+function drawE(){$("mkts").innerHTML=Object.keys(E).map(k=>`<button class="${k==cm?'on':''}">${k}</button>`).join("");const e=E[cm];
+ const rev=Math.round(50*e.rent*12/1000),eb=Math.round(rev*.55);
+ $("kpis").innerHTML=[["CAPEX","US$"+e.capex+"m"],["Rent","US$"+e.rent+"/kW/mo"],["Revenue / EBITDA","US$"+rev+"m / "+eb+"m"],["Yield-on-cost",e.y+"%"],["Payback","~"+e.pb+" yrs"],["Payback, 5-yr ramp","~"+e.ramp+" yrs"]].map(k=>`<div class="card"><div class="mu">${k[0]}</div><div class="big" style="font-size:22px">${k[1]}</div></div>`).join("")+`<div class="card" style="grid-column:1/-1">${e.note}</div>`}
+$("mkts").onclick=e=>{if(E[e.target.textContent]){cm=e.target.textContent;drawE()}};drawE();
+function wi(){const r=+$("rent").value,o=+$("occ").value;$("rv").textContent="US$"+r;$("ov").textContent=o+"%";
+ const rev=50*r*12*o/100/1000,eb=rev*.55,y=eb/440*100,pb=eb>0?440/eb:0;
+ $("wi").innerHTML=[["Revenue","US$"+rev.toFixed(0)+"m/yr"],["EBITDA","US$"+eb.toFixed(0)+"m"],["Yield-on-cost",y.toFixed(1)+"%"],["Payback",pb.toFixed(1)+" yrs"]].map(k=>`<div class="card"><div class="mu">${k[0]}</div><div class="big" style="font-size:22px">${k[1]}</div></div>`).join("");
+ $("flip").innerHTML=(r<75?'<span class="warn">Below ~US$75/kW: the flip trigger. Switch to the Japan fallback.</span>':'<span class="ok">Above the US$75/kW flip trigger.</span>')+(o<60?' <span class="warn">Occupancy below the 55–65% break-even band.</span>':"")}
+$("rent").oninput=$("occ").oninput=wi;wi();
+bars("hold",[["India",0],["Japan",0],["Malaysia",41.2],["Singapore",44.8]],44.8,"m",2);
+// risks
+const R=[["India execution: power, land, incumbents","Crisil Nov 2026; Anarock","JV with powered-land partner; power = gate"],["Demand converts slower than forecast","JLL; Axis Aug 2026","Underwrite operational take-up; ≥60–70% pre-let"],["Rents stay ~3× below Tokyo","C&W H1 2025; CBRE 2026","Rent cards in Phase 1; Japan fallback"],["India policy surprise; US tariff threat","USTR 25 Nov 2026","USD-linked leases; staged orders"],["BIS list changes; Taiwan shock","BIS IFR 19 Nov 2026","Quarterly watch; Johor and Japan options"],["Crypto and volatile tenants","Compute North 2022","Excluded; convertible halls"],["Single-tenant concentration","Colt Inzai 4 trade-off","≤50% per tenant; staggered leases"]];
+$("risks").innerHTML=R.map((r,i)=>`<div class="card gate"><h3>${i+1}. ${r[0]}</h3><div class="d"><b>Evidence:</b> ${r[1]}<br><b>Built-in answer:</b> ${r[2]}</div></div>`).join("");
+document.addEventListener("click",e=>{const g=e.target.closest(".gate");if(g)g.classList.toggle("open")});
+show(tabs.some(t=>t[0]==location.hash.slice(1))?location.hash.slice(1):"overview");
+</script></body></html>
